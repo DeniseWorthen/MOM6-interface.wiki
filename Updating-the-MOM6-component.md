@@ -1,5 +1,7 @@
 
-Because the MOM6 component in ufs-s2s-model consists of multiple submodules, creating a branch for development work can be tricky. Experience has shown that is usually best to first create the MOM6-interface branch separately and then update the ufs-s2s-model fork to use it rather than trying to create the MOM6-interface branch directly in the ufs-s2s-model fork. The following steps will show how Jane can create a branch of MOM6-interface which will use a feature branch of her MOM6 fork and then use it in her fork of ufs-s2s-model.
+Because the MOM6 component in ufs-s2s-model consists of multiple submodules, creating a branch for development work can be tricky. Experience has shown that is usually best to first create the MOM6-interface branch separately and then update the ufs-s2s-model fork to use it rather than trying to create the MOM6-interface branch directly in the ufs-s2s-model fork. 
+
+The following steps will show how Jane can create a branch of the MOM6-interface which will use a feature branch of her MOM6 fork. Jane can then create a ufs-s2s-model branch which uses this updatedMOM6 branch.
 
 ## Creating a MOM6-interface branch
 
@@ -31,7 +33,7 @@ git submodule sync
         url = https://github.com/NOAA-EMC/mkmf
 ```
 
-5. A git status will now show that both .gitmodules and src/MOM6 have changed. Committing the result should result in the mom6_interface_with_updatedMOM6 branch in Jane's MOM6-interface fork pointing to her feature/updatedMOM6 branch in the MOM6 submodule.
+5. A git status will now show that both .gitmodules and src/MOM6 have changed. Committing the result should result in the mom6_interface_with_updatedMOM6 branch in Jane's MOM6-interface fork. It will be pointing to her feature/updatedMOM6 branch in the MOM6 submodule.
 ```
 git add src/MOM6
 git add .gitmodules
@@ -69,7 +71,7 @@ origin	https://github.com/JaneDoe/MOM6-interface (fetch)
 origin	https://github.com/JaneDoe/MOM6-interface (push)
 ```
 
-and git fetch will bring in Jane's MOM6-interface branches and allow her to checkout her MOM6-interface branch with the updated MOM6 branch:
+and git fetch will bring in Jane's MOM6-interface branches and allow her to check out feature/mom6_interface_with_updatedMOM6 which contains her MOM6 fork with the feature/updated MOM6 branch:
 
 ```
 git fetch
