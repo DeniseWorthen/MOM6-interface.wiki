@@ -48,33 +48,46 @@ git submodule update --init --recursive
 git checkout -b feature/s2s_with_updatedMOM6
 ```
 
-3. Jane Doe then needs to pull her MOM6-interface fork into her cloned ufs-s2s repository:
-```
- cd MOM6
- git remote add JD https://github.com/JaneDoe/MOM6-interface.git
- git fetch JD
- git checkout -b feature/mom6_interface_with_updatedMOM6
-```
-
-then update the ~/WORK/.gitmodules to point to her fork of MOM6-interface where her updated MOM6 branch resides:
+2. Jane edits the .gitmodules to point to her MOM6-interface fork and then syncs the submodules:
 
 ```
 [submodule "MOM6"]
         path = MOM6
-        url = https://github.com/JaneDoe/MOM6-interface.git
-        branch = develop
+        url = https://github.com/JaneDoe/MOM6-interface
 ```
-And then sync the submodules at the top of the ufs-s2s checkout:
 
 ```
-cd ~/WORK
 git submodule sync
 ```
 
-4. At this point, git status will reveal that both .gitmodules and MOM6 have been modified:
-```
-	modified:   .gitmodules
-	modified:   MOM6 (new commits, modified content)
-```
-Committing these changes should result in a new branch in Jane Doe's ufs-s2s-model fork which points to her MOM6-interface fork containing her updated MOM6 branch in her MOM6 fork. Note: At this point, it is often a good idea to double-check the hashes and even do a test checkout to ensure that the bugfix/s2s_with_CICEbugfix clones correctly.
+4. Changing into the MOM6 subdirectory and checking the remote should confirm that the MOM6-interface is using Jane's MOM6-interface fork:
 
+```
+cd MOM6
+git remote -v
+origin	https://github.com/JaneDoe/MOM6-interface (fetch)
+origin	https://github.com/JaneDoe/MOM6-interface (push)
+```
+
+and git fetch will bring in Jane's MOM6-interface branches and allow her to checkout her MOM6-interface branch with the updated MOM6 branch:
+
+```
+git fetch
+git checkout feature/mom6_interface_with_updatedMOM6
+```
+
+4. git status at the top of the _WORK_ will show that both .gitmodules and src/MOM6 have new commits. Jane can now add and commit her feature/s2s_with_updatedMOM6 to her ufs-s2s-fork
+
+```
+git add MOM6
+git add .gitmodules
+git commit
+```
+
+```
+git push --set-upstream origin feature/s2s_with_updatedMOM6
+```
+
+Jane's ufs-s2s-model fork should now contain a branch feature/s2s_with_updatedMOM6 which points to her updated MOM6 branch in her MOM6-interface fork. 
+
+Jane then double checks her work by doing a test checkout of her ufs-s2s repository to confirm that the MOM6 hash corresponds to the hash of her updatedMOM6 branch in her MOM6 fork.
