@@ -13,6 +13,7 @@ cd src/MOM6
 git remote add JD git@github.com:JaneDoe/MOM6.git
 git fetch JD
 git checkout feature/updatedMOM6
+```
 
 3. Jane now needs to sync the submodules for the new MOM6 branch within the MOM6-interface:
 ```
@@ -21,8 +22,20 @@ cd ../../
 git submodule sync
 ```
 
-git add src/MOM6
+4. Jane then edits the .gitmodules for the MOM6-interface to point to her fork within the MOM6 submodule:
+```
+[submodule "src/MOM6"]
+        path = src/MOM6
+        url = https://github.com/JaneDoe/MOM6
+[submodule "src/mkmf"]
+        path = src/mkmf
+        url = https://github.com/NOAA-EMC/mkmf
 
+5. A git status will now show that both .gitmodules and src/MOM6 have changed. Committing the result should result in the mom6_interface_with_updatedMOM6 branch in Jane's MOM6-interface fork pointing to her feature/updatedMOM6 branch in the MOM6 submodule.
+```
+git add src/MOM6
+git add .gitmodules
+git push --set-upstream origin feature/mom6_interface_with_updatedMOM6
 
 
 
