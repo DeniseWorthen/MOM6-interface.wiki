@@ -33,7 +33,7 @@ git submodule sync
         url = https://github.com/NOAA-EMC/mkmf
 ```
 
-5. A git status will now show that both .gitmodules and src/MOM6 have changed. Committing the result should result in the mom6_interface_with_updatedMOM6 branch in Jane's MOM6-interface fork. It will be pointing to her feature/updatedMOM6 branch in the MOM6 submodule.
+5. A git status will now show that both .gitmodules and src/MOM6 have changed. Committing the result should result in the feature/mom6_interface_with_updatedMOM6 branch in Jane's MOM6-interface fork. It will be pointing to her feature/updatedMOM6 branch in the MOM6 submodule.
 ```
 git add src/MOM6
 git add .gitmodules
